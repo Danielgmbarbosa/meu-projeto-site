@@ -1,0 +1,221 @@
+/* Configurações Globais */
+:root {
+    --bg-color: #e0e0e0; /* Cinza claro de fundo igual à imagem */
+    --text-color: #333333;
+    --primary-color: #32cd32; /* Verde limão do menu */
+    --nav-text: #000000; /* Texto preto para melhor contraste no menu */
+}
+
+/* Classe para o Modo Escuro */
+body.dark-theme {
+    --bg-color: #1a1a1a;
+    --text-color: #f4f4f4;
+    --primary-color: #228b22;
+    --nav-text: #ffffff;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    transition: 0.3s;
+}
+
+p, li{
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+/* Menu de Navegação */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: var(--primary-color);
+    padding: 15px 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#navbar {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: var(--nav-text);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li a {
+    color: var(--nav-text);
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: 500;
+}
+
+/* Botão Tema */
+#theme-toggle {
+    padding: 8px 15px;
+    cursor: pointer;
+    border-radius: 20px;
+    border: none;
+    background: #f0f0f0;
+}
+
+/* Seção Sobre Mim (Efeito Lado a Lado) */
+#sobre {
+    display: flex;
+    flex-wrap: wrap; /* Nos celulares a foto fique em cima do texto */
+    gap: 30px;
+    padding: 120px 10% 50px; /* Espaço para o menu fixo */
+    align-items: flex-start;
+}
+
+.sobre-foto {
+    width: 250px;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.sobre-conteudo {
+    flex: 1; /* Faz o texto ocupar o resto do espaço */
+    min-width: 300px;
+}
+
+/* Espaçamento maior entre as seções para não ficarem grudadas */
+.section {
+    padding: 100px 10%; /* Aumentei de 60px para 100px no topo e embaixo */
+    border-bottom: 1px solid rgba(0,0,0,0.1); /* Linha sutil para separar visualmente */
+    padding-top: 220px;    /* Espaço no topo para o menu fixo não cobrir o título */
+    padding-bottom: 120px; /* Espaço no final de cada seção para não grudar na próxima */
+    padding-left: 10%;
+    padding-right: 10%;
+    border-bottom: 1px solid rgba(0,0,0,0.05); /* Opcional: uma linha bem clarinha para separar */
+}
+
+/* Estilização do Formulário de Contato */
+#contact-form {
+    display: flex;
+    flex-direction: column; /* Coloca um elemento abaixo do outro */
+    max-width: 500px; /* Limita a largura para não ficar esticado demais */
+    margin-top: 20px;
+}
+
+#contact-form label {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+#contact-form input, 
+#contact-form textarea {
+    padding: 12px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: inherit;
+}
+
+#contact-form button {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: var(--primary-color);
+    color: var(--nav-text);
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#contact-form button:hover {
+    filter: brightness(0.9); /* Escurece levemente ao passar o mouse */
+}
+
+* Centralização da Seção de Contato */
+#contato {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centraliza horizontalmente o conteúdo da seção */
+    text-align: center;   /* Centraliza o título "Contato" */
+}
+
+#contact-form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 500px;    /* Mantém uma largura confortável para leitura */
+    text-align: left;    /* Mantém o texto dos labels alinhado à esquerda dentro do form centralizado */
+    background-color: rgba(255, 255, 255, 0.5); /* Um fundo leve para destacar o formulário */
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* Centralização Total da Seção de Contato */
+#contato {
+    display: flex;
+    flex-direction: column;
+    align-items: center;    /* Centraliza o formulário horizontalmente */
+    justify-content: center; /* Centraliza verticalmente se houver altura definida */
+    width: 100%;            /* Garante que a seção ocupe toda a largura da tela */
+    padding: 100px 0;       /* Mantém o espaçamento que você pediu entre as seções */
+    text-align: center;
+}
+
+#contact-form {
+    display: flex;
+    flex-direction: column;
+    width: 90%;             /* Responsivo para telas menores */
+    max-width: 500px;       /* Não deixa o formulário ficar gigante em monitores grandes */
+    margin: 0 auto;         /* Reforça a centralização horizontal */
+    text-align: left;       /* Mantém os nomes (Nome, E-mail) alinhados à esquerda do input */
+    background-color: #ffffff; /* Fundo branco sólido para destacar do cinza */
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Garante que os inputs não saiam do formulário */
+#contact-form input, 
+#contact-form textarea {
+    width: 100%;
+    box-sizing: border-box; /* Essencial para o preenchimento não estourar a borda */
+    margin-top: 5px;
+    margin-bottom: 15px;
+}
+
+/* Ajuste nos campos para ocuparem toda a largura do form centralizado */
+#contact-form input, 
+#contact-form textarea {
+    width: 100%;
+    box-sizing: border-box; /* Garante que o padding não "estoure" a largura */
+    margin-bottom: 15px;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.project-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
